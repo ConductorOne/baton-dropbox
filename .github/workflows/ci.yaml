@@ -23,7 +23,7 @@ jobs:
       - name: Build baton-dropbox
         run: go build ./cmd/baton-dropbox
       - name: Grant/revoke group test
-        uses: ConductorOne/github-workflows/actions/sync-test@v2
+        uses: ConductorOne/github-workflows/actions/sync-test@v4
         with:
           connector: ./baton-dropbox
           baton-entitlement: "${{ vars.TEST_GROUP_ENTITLEMENT }}"
@@ -46,7 +46,7 @@ jobs:
       - name: Build baton-dropbox
         run: go build ./cmd/baton-dropbox
       - name: Grant/revoke role test
-        uses: ConductorOne/github-workflows/actions/sync-test@v2
+        uses: ConductorOne/github-workflows/actions/sync-test@v4
         with:
           connector: ./baton-dropbox
           baton-entitlement: "${{ vars.TEST_ROLE_ENTITLEMENT }}"
@@ -69,7 +69,7 @@ jobs:
       - name: Build baton-dropbox
         run: go build ./cmd/baton-dropbox
       - name: Test account provisioning
-        uses: ConductorOne/github-workflows/actions/account-provisioning@v3
+        uses: ConductorOne/github-workflows/actions/account-provisioning@v4
         with:
           connector: ./baton-dropbox
           account-email: "${{ vars.TEST_ACCOUNT_EMAIL }}"
@@ -124,7 +124,7 @@ jobs:
       - name: Build baton-dropbox
         run: go build ./cmd/baton-dropbox
       - name: Get baton
-        uses: ConductorOne/github-workflows/actions/get-baton@v2
+        uses: ConductorOne/github-workflows/actions/get-baton@v4
       - name: Sync to get user list
         run: ./baton-dropbox
       - name: Test disable user action
